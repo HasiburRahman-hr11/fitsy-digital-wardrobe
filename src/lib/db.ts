@@ -2,6 +2,9 @@ import Dexie, { type Table } from 'dexie';
 import type { ClothingItem, Outfit, ScheduledOutfit, UserSettings } from '@/types';
 
 class FitsyDatabase extends Dexie {
+  transaction(arg0: string, outfits: Table<Outfit, string>, schedule: Table<ScheduledOutfit, string>, arg3: () => Promise<void>) {
+    throw new Error("Method not implemented.");
+  }
   clothing!: Table<ClothingItem, string>;
   outfits!: Table<Outfit, string>;
   schedule!: Table<ScheduledOutfit, string>;

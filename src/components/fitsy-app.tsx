@@ -1,5 +1,6 @@
 "use client";
 
+
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CalendarDays,
@@ -1623,7 +1624,6 @@ function HomePage({
                   <div className="recent-image">
                     <ClothingThumb
                       item={item}
-                      imageUrl={imageUrl}
                       onClick={() => onOpenItem(item)}
                     />
                     <button
@@ -1872,7 +1872,6 @@ function WardrobePage({
               <div className="wardrobe-photo">
                 <ClothingThumb
                   item={item}
-                  imageUrl={imageUrl}
                   onClick={() => onOpen(item)}
                 />
                 <button
@@ -1953,12 +1952,13 @@ function StudioPage({
   const [previewMode, setPreviewMode] = useState<
     "Composition" | "Flat lay" | "Summary"
   >("Composition");
+  const currentPickerSlot = pickerSlot as OutfitSlot;
   const pickerItems = items.filter(
     (i: ClothingItem) =>
-      slotCategory[pickerSlot].includes(i.subcategory) &&
+      slotCategory[currentPickerSlot].includes(i.subcategory) &&
       (activeCategory === "All" || i.category === activeCategory),
   );
-  const addToSlot = (id: string, slot = pickerSlot) =>
+  const addToSlot = (id: string, slot: OutfitSlot = currentPickerSlot) =>
     setSelected((s: Partial<Record<OutfitSlot, string>>) => ({
       ...s,
       [slot]: id,
@@ -2014,7 +2014,7 @@ function StudioPage({
             </button>
             {CATEGORIES.filter((c) =>
               categoryOptions[c as Category].some((sub) =>
-                slotCategory[pickerSlot].includes(sub),
+                slotCategory[currentPickerSlot].includes(sub),
               ),
             ).map((c) => (
               <button
@@ -2033,7 +2033,7 @@ function StudioPage({
                 key={item.id}
               >
                 <div className="picker-image">
-                  <ClothingThumb item={item} imageUrl={imageUrl} compact />
+                  <ClothingThumb item={item} compact />
                   <button
                     onClick={() => addToSlot(item.id)}
                     aria-label={`Add ${item.name}`}
@@ -2120,7 +2120,6 @@ function StudioPage({
                         <>
                           <ClothingThumb
                             item={item}
-                            imageUrl={imageUrl}
                             onClick={() => onOpenItem(item)}
                           />
                           <button
